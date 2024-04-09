@@ -1,22 +1,82 @@
-header{
-    background-color: hsl(190, 100%, 61%);
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+header {
+    background: linear-gradient(to right, hsl(284, 90%, 15%), hsl(154, 75%, 40%), hsl(34, 90%, 50%));
     text-align:center;
-    padding: 25px
+    padding: 9px;
+}
+
+.fadedwind {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2em; /* 调整这个值来改变字体大小 */
 }
 
 body{
-    background-color: rgb(191, 243, 254);
+    color:rgb(0, 0, 0);
     margin:0px;
+    background-image: url("images/background1.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 main{
+    font-family: 'Consolas', 'Courier New', monospace;
     margin-left: 20px;
     margin-right: 20px;
 }
 
-h1{
+.welcome-text {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    color: #ffabdd; /* 将这里的颜色值替换为你想要的颜色 */
+    font-size: 90px; /* 增大字体大小 */
+}
+
+footer {
+    color:rgb(255, 255, 255);
+    background: linear-gradient(to right, hsl(284, 90%, 15%), hsl(154, 75%, 40%), hsl(34, 90%, 50%));
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 10px 0; /* 调整这个值来改变footer的内部空间 */
+    margin: 0; /* 调整这个值来改变footer与其他元素的距离 */
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: row; /* 将元素排列在一行 */
+    align-items: flex-start; /* 将元素靠上对齐 */
+    justify-content: space-between; /* 在元素之间添加空间 */
+}
+
+.footer-image {
+    float: right;
+    clear: both;
+}
+
+.profile_pic_left {
+    float: left;
+}
+
+.profile_pic_right {
+    float: right;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    background-color: #f8f9fa;
+    color: #333;
+    border: none;
+    cursor: pointer;
+}
+
+h1{ 
+    font-family: 'Great Vibes','Consolas', Arial;
     text-align: center;
 }
+
 .navbar ul{
     list-style-type: none;
     background-color: hsl(0,0%,25%);
@@ -39,6 +99,18 @@ h1{
 
 .navbar li{
     float: left;
+}
+
+.navbar a, .navbar .button {
+    color: white;
+    background-color: #333;
+    text-decoration: none;
+    display: block;
+    padding: 10px 20px;
+}
+
+.navbar a:hover, .navbar .button:hover {
+    background-color: #555;
 }
 
 .pagination{
@@ -91,8 +163,20 @@ h1{
     box-shadow:2px 2px 5px rgba(46, 0, 0, 0.361);
 }
 
+.dropdown .content a {
+    color: white;
+    background-color: #333;
+    text-decoration: none;
+    display: block;
+    padding: 10px 20px;
+}
+
 .dropdown:hover .content{
     display: block;
+}
+
+.dropdown .content a:hover {
+    background-color: #555;
 }
 
 .dropdown:hover button{
@@ -103,4 +187,38 @@ h1{
     background-color: hsl(0,0,75%);
 }
 
+.blog-post {
+    position: relative;
+    padding-left: 50px; /* Adjust as needed */
+}
+.blog-post::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px; /* Adjust as needed */
+    height: 40px; /* Adjust as needed */
+    background-image: url('path/to/your/image.jpg');
+    background-size: cover;
+    z-index: 1;
+}
 
+/* 未访问的链接 */
+a:link {
+    color: rgb(255, 255, 14);
+}
+
+/* 用户已访问的链接 */
+a:visited {
+    color: white;
+}
+
+/* 鼠标悬停在链接上 */
+a:hover {
+    color: rgb(140, 130, 255);
+}
+
+/* 正在被点击的链接 */
+a:active {
+    color: white;
+}
