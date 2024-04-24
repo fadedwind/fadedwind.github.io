@@ -228,3 +228,12 @@ a:active {
     color: white;
 }
 
+.blog-image {
+    float: right;
+    margin: 0 10px 100px 10px;
+    width: 450px;
+}
+/* 第一个值0代表上方的外边距（margin-top）。
+第二个值0代表右方的外边距（margin-right）。
+第三个值10px代表下方的外边距（margin-bottom）。
+第四个值10px代表左方的外边距（margin-left）。 */
