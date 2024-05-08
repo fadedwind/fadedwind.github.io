@@ -73,13 +73,12 @@ footer {
     cursor: pointer;
 }
 
-h1{ 
-    font-family: 'Great Vibes','Consolas', Arial;
-    text-align: center;
-}
-
 h1, p {
     font-family: 'Cormorant Garamond', cursive;
+}
+
+h1 {
+    text-align: center;
 }
 
 .navbar ul{
