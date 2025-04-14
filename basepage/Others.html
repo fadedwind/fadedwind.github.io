@@ -1,9 +1,32 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="icon" type ="image/jpg" href="/images/miku!.jpg">
+        <link rel="icon" type ="image/jpg" href="../images/miku!.jpg">
         <title>Fadedwind</title>
-        <link rel="stylesheet" href="mystyle.css">
+        <link rel="stylesheet" href="../mystyle.css">
+
+        <style>
+            body {
+                background: url('../scenery/bg06.jpg') no-repeat center center fixed; 
+                -webkit-background-size: cover;
+                -moz-background-size: cover;
+                -o-background-size: cover;
+                background-size: cover;
+                background-attachment: fixed;
+                margin-bottom: 100px; /* Adjust this value based on the height of your footer */
+            }
+            body::after {
+                content: "";
+                background: rgba(255, 255, 255, 0.2);
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+            }
+        </style>
+
     </head>
 
     <body>
@@ -19,7 +42,7 @@
 
                 <li>
                     <div class="dropdown">
-                        <a href="Myhobbies.html">My hobbies</a>
+                        <a href="Myhobbies.html" class="button">My hobbies</a>
                         <div class="content">
                             <a href="">Anime</a>
                             <a href="">Games</a>                            
@@ -33,7 +56,7 @@
 
                 <li>
                     <div class="dropdown">
-                        <a href="Mystudy.html">My study</a>
+                        <a href="Mystudy.html" class="button">My study</a>
                         <div class="content">
                             <a href="">Projects</a>
                             <a href="">Web</a>
@@ -50,7 +73,7 @@
         </nav>
 
         <main>
-            <p class="welcome-text"><b>Hi! Welcome to my webpage!</b></p>
+            <p class="welcome-text"><b>Others</b></p>
         </main>
 
         <footer>
@@ -59,17 +82,17 @@
                 &copy; copyright reserved<br>
                 <a href="https://github.com/fadedwind"><small>my github:fadedwind</small></a>
                 <small><a href="mailto: elwind297@outlook.com">Email me:elwind297@outlook.com</a></small>
-                <img src="/images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
+                <img src="../images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
             </div>
             <div class="pagination">
-                <a href="Others.html"><</a>
-                <a href="index.html" class="active">1</a>
+                <a href="Mystudy.html"><</a>
+                <a href="index.html">1</a>
                 <a href="Aboutme.html">2</a>
                 <a href="Myblogs.html">3</a>
                 <a href="Myhobbies.html">4</a>
                 <a href="Mystudy.html">5</a>
-                <a href="Others.html">6</a>
-                <a href="Aboutme.html">></a>
+                <a href="Others.html" class="active">6</a>
+                <a href="index.html">></a>
             </div>
         </footer>
         <script src="Fadedwind.js"></script>

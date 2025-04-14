@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="icon" type ="image/jpg" href="/images/miku!.jpg">
-        <title>Fadedwind</title>
-        <link rel="stylesheet" href="mystyle.css">
-
+        <link rel="icon" type ="image/jpg" href="../images/miku!.jpg">
+        <title>Fadedwind's Blog</title>
+        <link rel="stylesheet" href="../mystyle.css">
         <style>
             body {
-                background: url('scenery/bg03.jpg') no-repeat center center fixed; 
+                background: url('../scenery/blogbackground.jpg') no-repeat center center fixed; 
                 -webkit-background-size: cover;
                 -moz-background-size: cover;
                 -o-background-size: cover;
@@ -26,12 +25,11 @@
                 z-index: -1;
             }
         </style>
-
     </head>
 
     <body>
         <header>
-            <h2 class="fadedwind">Fadedwind</h2>
+            <h2 class="fadedwind">Fadedwind's Blog</h2>
         </header>
 
         <nav class="navbar">
@@ -39,7 +37,7 @@
                 <li><a href="index.html">Home</a></li>                
                 <li><a href="Aboutme.html">About me</a></li>
                 <li><a href="Myblogs.html">My blogs</a></li>
-
+                
                 <li>
                     <div class="dropdown">
                         <a href="Myhobbies.html" class="button">My hobbies</a>
@@ -69,11 +67,23 @@
                 </li>
 
                 <li><a href="Others.html">Others</a></li>
+
             </ul>
         </nav>
 
         <main>
-            <p class="welcome-text"><b>About my study</b></p>
+            <h1>My blogs</h1>
+        
+            <audio controls>
+                <source src="audios/蜘蛛糸モノポリー.mp3" type="audio/mpeg">
+            </audio>
+        
+            <p><b>Blog contents</b></p>
+            <ul>
+                <li><a href="../src/Myblogs/Helloworld.html" class="black-link">梦开始的地方</a></li>
+                <li><a href="../src/Myblogs/blog2024_04_05.html" class="black-link">2024/04-05</a></li>
+                <li><a href="../src/Myblogs/blog2025.html" class="black-link">2024/06</a></li>
+            </ul>
         </main>
 
         <footer>
@@ -82,20 +92,19 @@
                 &copy; copyright reserved<br>
                 <a href="https://github.com/fadedwind"><small>my github:fadedwind</small></a>
                 <small><a href="mailto: elwind297@outlook.com">Email me:elwind297@outlook.com</a></small>
-                <img src="/images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
+                <img src="../images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
             </div>
             <div class="pagination">
-                <a href="Myhobbies.html"><</a>
+                <a href="Aboutme.html"><</a>
                 <a href="index.html">1</a>
                 <a href="Aboutme.html">2</a>
-                <a href="Myblogs.html">3</a>
+                <a href="Myblogs.html" class="active">3</a>
                 <a href="Myhobbies.html">4</a>
-                <a href="Mystudy.html" class="active">5</a>
+                <a href="Mystudy.html">5</a>
                 <a href="Others.html">6</a>
-                <a href="Others.html">></a>
+                <a href="Myhobbies.html">></a>
             </div>
         </footer>
-        <script src="Fadedwind.js"></script>
     </body>
 
 </html>
