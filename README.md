@@ -1,2 +1,2 @@
 # fadedwind.github.io
-githubio_page
+my_githubio_page
