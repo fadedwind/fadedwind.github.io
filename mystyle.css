@@ -1,3 +1,12 @@
+/* PDF链接样式 */
+.pdf-link {
+    color: #6218b7 !important;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+.pdf-link:active {
+    color: #4f7ccf;
+}
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap');
 
