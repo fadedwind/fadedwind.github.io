@@ -14,6 +14,7 @@ header {
     background: linear-gradient(to right, hsl(284, 90%, 15%), hsl(154, 75%, 40%), hsl(34, 90%, 50%));
     text-align:center;
     padding: 9px;
+    margin-left: 200px; /* Sidebar width */
 }
 
 .fadedwind {
@@ -31,8 +32,9 @@ body{
 
 main{
     font-family: 'Consolas', 'Courier New', monospace;
-    margin-left: 20px;
+    margin-left: 220px; /* Sidebar width + original margin */
     margin-right: 20px;
+    margin-bottom: 100px; /* Space for footer */
 }
 
 .welcome-text {
@@ -47,9 +49,9 @@ footer {
     background: linear-gradient(to right, hsl(284, 90%, 15%), hsl(154, 75%, 40%), hsl(34, 90%, 50%));
     position: fixed;
     bottom: 0;
-    width: 100%;
+    width: calc(100% - 200px); /* Adjust for sidebar */
+    margin-left: 200px; /* Sidebar width */
     padding: 5px 0; /* 调整这个值来改变footer的内部空间 */
-    margin: 0; /* 调整这个值来改变footer与其他元素的距离 */
 }
 
 .footer-content {
@@ -90,12 +92,25 @@ h1 {
     text-align: center;
 }
 
+.navbar {
+    height: 100%;
+    width: 200px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: hsl(0,0%,25%);
+    overflow-x: hidden;
+    padding-top: 20px;
+}
+
 .navbar ul{
     list-style-type: none;
     background-color: hsl(0,0%,25%);
     padding: 0px;
     margin: 0px;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .navbar a{
@@ -104,27 +119,21 @@ h1 {
     padding: 15px;
     display: block;
     text-align: center;
+    background-color: #333; /* Merged from below */
 }
 
 .navbar a:hover{
-    background-color: hsl(0,0%,15%);
+    background-color: #555; /* Merged from below */
 }
 
 .navbar li{
-    float: left;
+    float: none;
+    width: 100%;
+    position: relative; /* For dropdown positioning */
 }
 
-.navbar a, .navbar .button {
-    color: white;
-    background-color: #333;
-    text-decoration: none;
-    display: block;
-    padding: 10px 20px;
-}
-
-.navbar a:hover, .navbar .button:hover {
-    background-color: #555;
-}
+/* Removed redundant .navbar a, .navbar .button block */
+/* Removed .navbar .button to ensure consistency */
 
 .pagination{
     text-align: center;
@@ -149,7 +158,8 @@ h1 {
 }
 
 .dropdown{
-    display: inline-block;
+    display: block;
+    width: 100%;
 }
 
 .dropdown button{
@@ -159,30 +169,35 @@ h1 {
     padding: 10px 15px;
     border: none;
     cursor: pointer;
+    width: 100%;
 }
 
-.dropdown a{
-    display: block;
-    color: black;
-    text-decoration: none;
-    padding: 10px 15px;
+/* Dropdown trigger link style - keep it consistent with navbar links */
+.dropdown > a {
+    color: white;
 }
 
 .dropdown .content{
     display:none;
     position: absolute;
+    left: 100%; /* Open to the right */
+    top: 0;
     background-color: rgb(243, 236, 236);
-    min-width: 100px;
-    box-shadow:2px 2px 5px rgba(46, 0, 0, 0.361);
+    min-width: 160px;
+    box-shadow: 2px 2px 5px rgba(46, 0, 0, 0.361);
+    z-index: 1;
 }
 
+/* Links inside the dropdown content */
 .dropdown .content a {
-    color: white;
-    background-color: #333;
+    color: black;
+    padding: 12px 16px;
     text-decoration: none;
     display: block;
-    padding: 10px 20px;
+    text-align: left;
 }
+
+/* Removed duplicate .dropdown .content a */
 
 .dropdown:hover .content{
     display: block;
@@ -196,9 +211,7 @@ h1 {
     background-color: hsl(0,0%,75%);
 }
 
-.dropdown a:hover{
-    background-color: hsl(0,0,75%);
-}
+/* Removed .dropdown a:hover to match navbar hover style */
 
 .blog-post {
     position: relative;
