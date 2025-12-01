@@ -30,48 +30,8 @@
     </head>
 
     <body>
-        <header>
-            <h2 class="Psychofloral Silence">Fadedwind</h2>
-        </header>
-
-        <nav class="navbar">
-            <ul>
-                <li><a href="../index.html">Home</a></li>                
-                <li><a href="Aboutme.html">About me</a></li>
-                <li><a href="Myblogs.html">My blogs</a></li>
-
-                <li>
-                    <div class="dropdown">
-                        <a href="Myhobbies.html" class="button">My hobbies</a>
-                        <div class="content">
-                            <a href="">Anime</a>
-                            <a href="">Games</a>                            
-                            <a href="">FavoriteMusic!</a>
-                            <a href="">Lego</a>
-                            <a href="">Draw</a>
-                            <a href="">Books</a>
-                        </div>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="dropdown">
-                        <a href="Mystudy.html" class="button">My study</a>
-                        <div class="content">
-                            <a href="">Projects</a>
-                            <a href="">Unity</a>
-                            <a href="">Godot</a>
-                            <a href="">Drawing</a>                            
-                            <a href="">Gametheory</a>
-                            <a href="">Animations</a>
-                            <a href="">Ideas</a>
-                        </div>
-                    </div>
-                </li>
-
-                <li><a href="Others.html">Others</a></li>
-            </ul>
-        </nav>
+        <div data-include="/basepage/partials/header.html"></div>
+        <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
             <h1>关于我</h1>
@@ -92,26 +52,9 @@
             <p>last updated: 2025/6/27</p>
         </main>
 
-        <footer>
-            <div class="footer-content">
-                author: Fadedwind<br>
-                &copy; copyright reserved<br>
-                <a href="https://github.com/fadedwind"><small>my github:Psychofloral Silence</small></a>
-                <small><a href="mailto: elwind297@outlook.com">Email me:elwind297@outlook.com</a></small>
-                <img src="../images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
-            </div>
-            <div class="pagination">
-                <a href="../index.html"><</a>
-                <a href="../index.html">1</a>
-                <a href="Aboutme.html" class="active">2</a>
-                <a href="Myblogs.html">3</a>
-                <a href="Myhobbies.html">4</a>
-                <a href="Mystudy.html">5</a>
-                <a href="Others.html">6</a>
-                <a href="Myblogs.html">></a>
-            </div>
-        </footer>
+        <div data-include="/basepage/partials/footer.html"></div>
         <script src="../Fadedwind.js"></script>
+        <script src="/include-html.js"></script>
     </body>
 
 </html>
