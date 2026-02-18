@@ -1,75 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html data-page="blog-post">
     <head>
-        <link rel="icon" type ="image/jpg" href="../../images/miku!.jpg">
+        <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
         <title>Fadedwind's Blog</title>
-        <link rel="stylesheet" href="../../mystyle.css">
-        <style>
-            body {
-                background: url('../../scenery/bg12.jpg') no-repeat center center fixed; 
-                -webkit-background-size: cover;
-                -moz-background-size: cover;
-                -o-background-size: cover;
-                background-size: cover;
-                background-attachment: fixed;
-                margin-bottom: 100px; /* Adjust this value based on the height of your footer */
-            }
-            body::after {
-                content: "";
-                background: rgba(255, 255, 255, 0.6);
-                position:fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                z-index: -1;
-            }
-        </style>
+        <link rel="stylesheet" href="/mystyle.css">
     </head>
 
-    <body>
-        <header>
-            <h2 class="Psychofloral Silence">Fadedwind's Blog</h2>
-        </header>
-
-        <nav class="navbar">
-            <ul>
-                <li><a href="../../index.html">Home</a></li>                
-                <li><a href="../../basepage/Aboutme.html">About me</a></li>
-                <li><a href="../../basepage/Myblogs.html">My blogs</a></li>
-                
-                <li>
-                    <div class="dropdown">
-                        <a href="../../basepage/Myhobbies.html" class="button">My hobbies</a>
-                        <div class="content">
-                            <a href="">Projects</a>
-                            <a href="">Unity</a>
-                            <a href="">Godot</a>
-                            <a href="">Drawing</a>                            
-                            <a href="">Gametheory</a>
-                            <a href="">Animations</a>
-                            <a href="">Ideas</a>
-                        </div>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="dropdown">
-                        <a href="../../basepage/Mystudy.html" class="button">My study</a>
-                        <div class="content">
-                            <a href="">Projects</a>
-                            <a href="">Web</a>
-                            <a href="">Datastruc</a>                            
-                            <a href="">Computerorg</a>
-                            <a href="">Database</a>
-                            <a href="">Math</a>
-                        </div>
-                    </div>
-                </li>
-
-                <li><a href="../../basepage/Others.html">Others</a></li>
-            </ul>
-        </nav>
+    <body data-background="/scenery/bg12.jpg">
+        <div data-include="/basepage/partials/header.html"></div>
+        <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
 
@@ -85,49 +24,37 @@
             <br><br>
             <p>提一句烦心事：计算机组成原理好难！ps：之后试试在mc里用红石造计算机倒是可能再提高一下兴趣!</p>
             <hr>
-            <p>最后分享一首Mili的Utopiosophere!超好听！</p>   
+            <p>最后分享一首Mili的Utopiosophere!超好听！</p>
             <audio controls>
-                <source src="../../audios/Utopiosphere-Mili.mp3" type="audio/mpeg">
+                <source src="/audios/Utopiosphere-Mili.mp3" type="audio/mpeg">
             </audio>
-            <hr>          
+            <hr>
             <p>2024/04/17</p>
             <p>哦，快考试了，大二下快结束啦</p>
             <p>这个暑假非常期待！有旅行，有期待的动画，有期待的游戏，最主要还是自由的时间。 (○'◡'○)ﾉ</p>
             <p>顺便说下，好羡慕曾经千禧年的网络氛围，尽管那时候还小没有经历过</p>
-            <hr>          
+            <hr>
             <p>2024/04/24</p>
-            <img src="../../images/animeimg/Fu01.jpg" alt="Blog Image" class="blog-image">
+            <img src="/images/animeimg/Fu01.jpg" alt="Blog Image" class="blog-image">
             <p>还有一个多月就回家啦，真的非常开心啊</p>
             <p>这学期内耗比以往都少，对我来说真是相当大的进步耶！</p>
             <p>感觉自己终究是贪玩不爱学习QAQ</p>
-            <p>分享一首Mili的Sacramentum!</p>   
+            <p>分享一首Mili的Sacramentum!</p>
             <audio controls>
-                <source src="../../audios/Sacramentum-Mili.mp3" type="audio/mpeg">
+                <source src="/audios/Sacramentum-Mili.mp3" type="audio/mpeg">
             </audio>
 
-            
+
             <h1>2024-05</h1>
             <p>2024/05/08</p>
             <p>突然又有一种心灵绽放的感觉。心情从悲观又变回了乐观，也又重拾了动力！</p>
-            <hr>          
+            <hr>
 
         </main>
 
-        <footer>
-            <div class="footer-content">
-                author: Fadedwind<br>
-                &copy; copyright reserved<br>
-                <a href="https://github.com/fadedwind"><small>my github:fadedwind</small></a>
-                <small><a href="mailto: elwind297@outlook.com">Email me:elwind297@outlook.com</a></small>
-                <img src="../../images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
-            </div>
-            <div class="pagination">
-                <a href="../../basepage/Myblogs.html">Back</a>
-                <a href="Helloworld.html" >Prev</a>
-                <a href="blog2025.html" >Next</a>
-            </div>
-        </footer>
-        
+        <div data-include="/basepage/partials/footer.html"></div>
+        <script src="/Fadedwind.js"></script>
+        <script src="/include-html.js"></script>
     </body>
 
 </html>

@@ -1,102 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html data-page="others">
     <head>
-        <link rel="icon" type ="image/jpg" href="../images/miku!.jpg">
-        <title>Fadedwind</title>
-        <link rel="stylesheet" href="../mystyle.css">
-
-        <style>
-            body {
-                background: url('../scenery/bg06.jpg') no-repeat center center fixed; 
-                -webkit-background-size: cover;
-                -moz-background-size: cover;
-                -o-background-size: cover;
-                background-size: cover;
-                background-attachment: fixed;
-                margin-bottom: 100px; /* Adjust this value based on the height of your footer */
-            }
-            body::after {
-                content: "";
-                background: rgba(255, 255, 255, 0.2);
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                z-index: -1;
-            }
-        </style>
-
+        <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
+        <title>Fadedwind - Others</title>
+        <link rel="stylesheet" href="/mystyle.css">
     </head>
 
-    <body>
-        <header>
-            <h2 class="Psychofloral Silence">Fadedwind</h2>
-        </header>
-
-        <nav class="navbar">
-            <ul>
-                <li><a href="../index.html">Home</a></li>                
-                <li><a href="Aboutme.html">About me</a></li>
-                <li><a href="Myblogs.html">My blogs</a></li>
-
-                <li>
-                    <div class="dropdown">
-                        <a href="Myhobbies.html" class="button">My hobbies</a>
-                        <div class="content">
-                            <a href="">Anime</a>
-                            <a href="">Games</a>                            
-                            <a href="">FavoriteMusic!</a>
-                            <a href="">Lego</a>
-                            <a href="">Draw</a>
-                            <a href="">Books</a>
-                        </div>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="dropdown">
-                        <a href="Mystudy.html" class="button">My study</a>
-                        <div class="content">
-                            <a href="">Projects</a>
-                            <a href="">Unity</a>
-                            <a href="">Godot</a>
-                            <a href="">Drawing</a>                            
-                            <a href="">Gametheory</a>
-                            <a href="">Animations</a>
-                            <a href="">Ideas</a>
-                        </div>
-                    </div>
-                </li>
-
-                <li><a href="Others.html">Others</a></li>
-            </ul>
-        </nav>
+    <body data-background="/scenery/bg07.jpg">
+        <div data-include="/basepage/partials/header.html"></div>
+        <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
             <p class="welcome-text"><b>Others</b></p>
         </main>
 
-        <footer>
-            <div class="footer-content">
-                author: Fadedwind<br>
-                &copy; copyright reserved<br>
-                <a href="https://github.com/Psychofloral Silence"><small>my github:Psychofloral Silence</small></a>
-                <small><a href="mailto: elwind297@outlook.com">Email me:elwind297@outlook.com</a></small>
-                <img src="../images/Miku_Me.gif" alt="profile_pic_right" width="50px" class="footer-image">
-            </div>
-            <div class="pagination">
-                <a href="Mystudy.html"><</a>
-                <a href="../index.html">1</a>
-                <a href="Aboutme.html">2</a>
-                <a href="Myblogs.html">3</a>
-                <a href="Myhobbies.html">4</a>
-                <a href="Mystudy.html">5</a>
-                <a href="Others.html" class="active">6</a>
-                <a href="../index.html">></a>
-            </div>
-        </footer>
-        <script src="../Fadedwind.js"></script>
+        <div data-include="/basepage/partials/footer.html"></div>
+        <script src="/Fadedwind.js"></script>
+        <script src="/include-html.js"></script>
     </body>
 
 </html>

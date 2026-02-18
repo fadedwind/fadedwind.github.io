@@ -1,0 +1,146 @@
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Tablet and Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Navbar becomes hamburger menu */
+    .navbar {
+        height: auto;
+        width: 100%;
+        position: relative;
+        padding-top: 0;
+        box-shadow: var(--shadow-md);
+    }
+
+    .navbar ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: var(--spacing-sm) 0;
+    }
+
+    .navbar li {
+        width: auto;
+    }
+
+    .navbar a {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.9em;
+    }
+
+    /* Dropdown on mobile */
+    .dropdown .content {
+        position: relative;
+        left: 0;
+        width: 100%;
+        box-shadow: var(--shadow-md);
+    }
+
+    .lang-toggle-wrap {
+        margin-top: 0;
+        padding: var(--spacing-sm);
+    }
+
+    .lang-toggle-btn {
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+
+    /* Header adjustments */
+    header {
+        margin-left: 0;
+    }
+
+    .fadedwind {
+        font-size: 1.5em;
+    }
+
+    /* Main content adjustments */
+    main {
+        margin-left: var(--spacing-md);
+        margin-right: var(--spacing-md);
+    }
+
+    /* Footer adjustments */
+    footer {
+        width: 100%;
+        margin-left: 0;
+        padding: var(--spacing-sm);
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-sm);
+    }
+
+    .footer-image {
+        float: none;
+    }
+
+    /* Blog image */
+    .blog-image {
+        float: none;
+        width: 100%;
+        margin: var(--spacing-md) 0;
+    }
+
+    /* Welcome text */
+    .welcome-text {
+        font-size: 50px;
+    }
+
+    /* Card styles */
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    /* Buttons */
+    .button {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+
+    /* Audio player */
+    audio {
+        max-width: 100%;
+    }
+
+    /* Pagination */
+    .pagination a {
+        padding: 6px 12px;
+        margin: 2px;
+        font-size: 0.9em;
+    }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .navbar a {
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    .welcome-text {
+        font-size: 36px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    main {
+        margin-left: var(--spacing-sm);
+        margin-right: var(--spacing-sm);
+    }
+}
+
+/* Large Screens (min-width: 1200px) */
+@media (min-width: 1200px) {
+    main {
+        max-width: 1200px;
+        margin-left: calc(var(--sidebar-width) + 5%);
+        margin-right: auto;
+    }
+}

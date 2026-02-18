@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', function() {
       return response.text();
     }).then(html => {
       el.innerHTML = html;
+      // 插入后立即应用语言并绑定按钮，避免依赖事件时序导致新页面语言/按钮丢失
+      if (typeof window.applySiteLang === 'function') window.applySiteLang();
+      document.dispatchEvent(new CustomEvent('include-loaded', { detail: { target: el } }));
     }).catch(err => {
       console.error(err);
     });
