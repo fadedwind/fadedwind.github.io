@@ -11,18 +11,37 @@
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <h1>My blogs</h1>
+            <h1 class="gradient-text">My Blogs</h1>
 
-            <audio controls>
-                <source src="/audios/蜘蛛糸モノポリー.mp3" type="audio/mpeg">
-            </audio>
+            <div class="music-player">
+                <audio controls>
+                    <source src="/audios/蜘蛛糸モノポリー.mp3" type="audio/mpeg">
+                </audio>
+            </div>
 
-            <p><b>Blog contents</b></p>
-            <ul>
-                <li><a href="/src/Myblogs/Helloworld.html">梦开始的地方</a></li>
-                <li><a href="/src/Myblogs/blog2024_04_05.html">2024/04-05</a></li>
-                <li><a href="/src/Myblogs/blog2025.html">2025/04</a></li>
-            </ul>
+            <div class="blog-section">
+                <h2>Blog Contents</h2>
+                <ul>
+                    <li>
+                        <a href="/src/Myblogs/Helloworld.html">
+                            <span class="blog-title">梦开始的地方</span>
+                            <span class="blog-meta">Hello World</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/src/Myblogs/blog2024_04_05.html">
+                            <span class="blog-title">2024/04-05</span>
+                            <span class="blog-meta">Life Updates</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/src/Myblogs/blog2025.html">
+                            <span class="blog-title">2025/04</span>
+                            <span class="blog-meta">Recent Thoughts</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </main>
 
         <div data-include="/basepage/partials/footer.html"></div>

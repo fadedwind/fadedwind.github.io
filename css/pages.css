@@ -12,34 +12,137 @@
 }
 
 /* Blog Pages */
+[data-page="blog"] .music-player {
+    text-align: center;
+    margin: var(--spacing-xl) 0;
+    padding: var(--spacing-lg);
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+[data-page="blog"] .blog-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 [data-page="blog"] ul {
     list-style-type: none;
     padding-left: 0;
 }
 
 [data-page="blog"] ul li {
-    padding: var(--spacing-md);
+    padding: var(--spacing-lg);
     margin-bottom: var(--spacing-sm);
     background-color: var(--bg-secondary);
     border-radius: var(--radius-md);
     border-left: 4px solid var(--accent);
-    transition: all var(--transition-fast);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-page="blog"] ul li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(233, 69, 96, 0.1), transparent);
+    transition: left var(--transition-normal);
 }
 
 [data-page="blog"] ul li:hover {
     background-color: var(--bg-card);
-    transform: translateX(5px);
+    transform: translateX(8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-hover);
+}
+
+[data-page="blog"] ul li:hover::before {
+    left: 100%;
 }
 
 [data-page="blog"] ul li a {
     font-size: 1.1em;
     font-weight: 500;
+    display: block;
+    text-decoration: none;
+}
+
+[data-page="blog"] .blog-title {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+[data-page="blog"] .blog-meta {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    margin-top: var(--spacing-sm);
 }
 
 /* About Me Page */
-[data-page="about"] p {
-    font-size: 1.15em;
+[data-page="about"] .about-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-2xl);
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(233, 69, 96, 0.05));
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+}
+
+[data-page="about"] .about-intro p {
+    font-size: 1.2em;
     margin-bottom: var(--spacing-lg);
+}
+
+[data-page="about"] .about-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+[data-page="about"] .card h3 {
+    color: var(--gold);
+    font-size: 1.4em;
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+[data-page="about"] .card ul {
+    list-style: none;
+    padding: 0;
+}
+
+[data-page="about"] .card ul li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: all var(--transition-normal);
+}
+
+[data-page="about"] .card ul li:last-child {
+    border-bottom: none;
+}
+
+[data-page="about"] .card ul li:hover {
+    padding-left: var(--spacing-md);
+    color: var(--accent);
+}
+
+[data-page="about"] .update-time {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-2xl);
+    font-style: italic;
 }
 
 [data-page="about"] .profile-section {
@@ -59,6 +162,11 @@
 }
 
 /* Hobbies Pages */
+[data-page="hobbies"] .hobby-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 [data-page="hobbies"] .main-wrap {
     background-color: var(--bg-secondary);
     padding: var(--spacing-lg);
@@ -105,12 +213,30 @@
     padding: var(--spacing-md);
     text-align: center;
     transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-page="hobbies"] .hobby-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: var(--gradient-sidebar-btn);
+    transition: height var(--transition-normal);
+    opacity: 0.1;
 }
 
 [data-page="hobbies"] .hobby-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
     border-color: var(--accent);
+}
+
+[data-page="hobbies"] .hobby-card:hover::after {
+    height: 100%;
 }
 
 [data-page="hobbies"] .hobby-card img {
@@ -122,9 +248,27 @@
 }
 
 /* Study Pages */
+[data-page="study"] .study-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 [data-page="study"] .subject-list {
     list-style: none;
     padding: 0;
+}
+
+/* Others Pages */
+[data-page="others"] .others-section {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+[data-page="others"] p {
+    font-size: 1.2em;
+    color: var(--text-secondary);
+    font-style: italic;
 }
 
 [data-page="study"] .subject-list li {
