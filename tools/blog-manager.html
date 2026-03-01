@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客管理工具 - Blog Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        @media (max-width: 1000px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 22px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 250px;
+            resize: vertical;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-preview {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-preview:hover {
+            background: #138496;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #c82333;
+        }
+
+        .btn-copy {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #5568d3;
+        }
+
+        .article-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .article-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 4px solid #f5576c;
+            transition: all 0.3s;
+        }
+
+        .article-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .article-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .article-meta {
+            font-size: 12px;
+            color: #6c757d;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .article-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .preview-area {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border: 2px solid #e9ecef;
+        }
+
+        .preview-area.active {
+            display: block;
+        }
+
+        .preview-title {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .preview-content {
+            white-space: pre-line;
+            line-height: 1.8;
+            color: #495057;
+        }
+
+        .preview-date {
+            color: #6c757d;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .generated-code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            max-height: 300px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .generated-code pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .status-bar {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .divider {
+            height: 2px;
+            background: #e9ecef;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>博客管理工具</h1>
+            <p>一站式博客文章创建与管理</p>
+        </div>
+
+        <div class="main-content">
+            <div class="left-column">
+                <!-- 创建文章 -->
+                <div class="section">
+                    <div class="section-title">创建新文章</div>
+
+                    <div class="form-group">
+                        <label for="title">博客标题 *</label>
+                        <input type="text" id="title" placeholder="例如：游戏的商业化模式">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="titleEn">英文标题 *</label>
+                        <input type="text" id="titleEn" placeholder="例如：Game Monetization">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">博客分类 *</label>
+                        <select id="category" onchange="updatePath()">
+                            <option value="DailyLife">休闲日常 (Daily Life)</option>
+                            <option value="GameDesign">游戏设计 (Game Design)</option>
+                            <option value="Gamedev">游戏开发 (Game Dev)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileName">文件名</label>
+                        <input type="text" id="fileName" placeholder="自动生成，也可手动修改">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="articlePath">文章路径 *</label>
+                        <input type="text" id="articlePath" placeholder="例如：/src/Myblogs/GameDesign/商业化模式.html">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">发布日期</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">博客内容 * (直接粘贴，会自动保留换行)</label>
+                        <textarea id="content" placeholder="在此粘贴你的博客内容，换行会自动保留..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="generateArticle()">生成文章并下载</button>
+                        <button class="btn-preview" onclick="previewContent()">预览</button>
+                        <button class="btn-secondary" onclick="saveDraft()">保存草稿</button>
+                        <button class="btn-clear" onclick="clearForm()">清空</button>
+                    </div>
+
+                    <div id="status" class="status-bar"></div>
+
+                    <div id="previewArea" class="preview-area">
+                        <div class="section-title">文章预览</div>
+                        <h2 id="previewTitle" class="preview-title"></h2>
+                        <div id="previewContent" class="preview-content"></div>
+                        <div id="previewDate" class="preview-date"></div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- 生成列表代码 -->
+                <div class="section">
+                    <div class="section-title">生成列表项</div>
+
+                    <div class="info-box">
+                        <strong>使用说明：</strong>
+                        <br>1. 点击"生成列表项"或"生成完整列表"
+                        <br>2. 复制生成的代码
+                        <br>3. 打开对应的列表文件 (如 GameDesign.html)
+                        <br>4. 粘贴到 &lt;ul&gt; 标签内的最前面
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-success" onclick="generateListItem()">生成列表项</button>
+                        <button class="btn-copy" onclick="generateCompleteList()">生成完整列表</button>
+                    </div>
+
+                    <div id="codeOutput" class="generated-code">
+                        <pre id="outputCode">生成的代码将显示在这里...</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <!-- 草稿列表 -->
+                <div class="section">
+                    <div class="section-title">已保存的草稿</div>
+                    <div id="articleList" class="article-list">
+                        <p style="color: #6c757d; text-align: center;">暂无保存的文章</p>
+                    </div>
+                </div>
+
+                <!-- 当前列表条目参考 -->
+                <div class="section" style="margin-top: 20px;">
+                    <div class="section-title">当前列表参考</div>
+
+                    <div class="form-group">
+                        <label for="listFile">查看现有列表</label>
+                        <select id="listFile" onchange="loadCurrentEntries()">
+                            <option value="DailyLife">DailyLife.html (休闲日常)</option>
+                            <option value="GameDesign">GameDesign.html (游戏设计)</option>
+                            <option value="Gamedev">Gamedev.html (游戏开发)</option>
+                        </select>
+                    </div>
+
+                    <div class="generated-code" style="max-height: 250px;">
+                        <pre id="currentEntries">请先选择列表文件...</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // 将所有函数暴露到全局作用域
+    window.updatePath = null;
+    window.generateArticle = null;
+    window.previewContent = null;
+    window.saveDraft = null;
+    window.loadArticle = null;
+    window.previewArticle = null;
+    window.downloadArticle = null;
+    window.deleteArticle = null;
+    window.clearForm = null;
+    window.generateListItem = null;
+    window.generateCompleteList = null;
+    window.loadCurrentEntries = null;
+
+    (function() {
+        // 初始化日期
+        document.getElementById('date').valueAsDate = new Date();
+
+        // 分类对应的路径前缀
+        const categoryPaths = {
+            DailyLife: '/src/Myblogs/',
+            GameDesign: '/src/Myblogs/GameDesign/',
+            Gamedev: '/src/Mystudy/'
+        };
+
+        // 列表模板
+        const listTemplates = {
+            DailyLife: {
+                file: 'src/Myblogs/DailyLife.html',
+                entries: '<li>\n    <a href="/src/Myblogs/DailyLife/Helloworld.html">\n        <span class="blog-title">梦开始的地方<\/span>\n        <span class="blog-meta">Hello World<\/span>\n    <\/a>\n<\/li>\n<li>\n    <a href="/src/Myblogs/DailyLife/blog2024_04_05.html">\n        <span class="blog-title">2024/04-05<\/span>\n        <span class="blog-meta">Life Updates<\/span>\n    <\/a>\n<\/li>\n<li>\n    <a href="/src/Myblogs/DailyLife/blog2025.html">\n        <span class="blog-title">2025/04<\/span>\n        <span class="blog-meta">Recent Thoughts<\/span>\n    <\/a>\n<\/li>'
+            },
+            GameDesign: {
+                file: 'src/Myblogs/GameDesign.html',
+                entries: '<li>\n    <a href="/src/Myblogs/GameDesign/商业化模式.html">\n        <span class="blog-title">游戏的商业化模式<\/span>\n        <span class="blog-meta">Game Monetization<\/span>\n    <\/a>\n<\/li>\n<li>\n    <a href="/src/Myblogs/GameDesign/产业的资本逻辑.html">\n        <span class="blog-title">产业的资本逻辑<\/span>\n        <span class="blog-meta">The capital logic of industry<\/span>\n    <\/a>\n<\/li>'
+            },
+            Gamedev: {
+                file: 'src/Myblogs/Gamedev.html',
+                entries: ''
+            }
+        };
+
+        // 更新路径
+        function updatePath() {
+            var title = document.getElementById('title').value.trim();
+            var titleEn = document.getElementById('titleEn').value.trim();
+            var category = document.getElementById('category').value;
+            var pathPrefix = categoryPaths[category];
+
+            var fileName = title ? title + '.html' : '';
+            document.getElementById('fileName').value = fileName;
+            document.getElementById('articlePath').value = title ? pathPrefix + fileName : '';
+        }
+
+        // 监听标题输入自动更新路径
+        document.getElementById('title').addEventListener('input', updatePath);
+        document.getElementById('titleEn').addEventListener('input', updatePath);
+
+        // 生成文章 HTML
+        function generateArticle() {
+            console.log('开始生成文章...');
+
+            var title = document.getElementById('title').value.trim();
+            var titleEn = document.getElementById('titleEn').value.trim();
+            var date = document.getElementById('date').value;
+            var content = document.getElementById('content').value.trim();
+
+            console.log('标题:', title);
+            console.log('英文标题:', titleEn);
+            console.log('日期:', date);
+            console.log('内容长度:', content.length);
+
+            if (!title || !titleEn || !content) {
+                showStatus('请填写标题（中英文）和内容', 'error');
+                return;
+            }
+
+            var displayDate = date || new Date().toISOString().split('T')[0];
+            console.log('显示日期:', displayDate);
+
+            // HTML 模板
+            var htmlTemplate = '<!DOCTYPE html>\n' +
+                '<html data-page="blog-post">\n' +
+                '    <head>\n' +
+                '        <link rel="icon" type="image/jpg" href="/images/miku!.jpg">\n' +
+                '        <title>Fadedwind\'s Blog<\/title>\n' +
+                '        <link rel="stylesheet" href="/mystyle.css">\n' +
+                '    <\/head>\n' +
+                '\n' +
+                '    <body data-background="/scenery/bg08.jpg">\n' +
+                '        <div data-include="/basepage/partials/header.html"><\/div>\n' +
+                '        <div data-include="/basepage/partials/navbar.html"><\/div>\n' +
+                '\n' +
+                '        <main>\n' +
+                '            <h1>' + escapeHtml(title) + '<\/h1>\n' +
+                '\n' +
+                '            <p style="white-space: pre-line; line-height: 1.8;">' + escapeHtml(content) + '<\/p>\n' +
+                '\n' +
+                '            <p>-' + displayDate + '-<\/p>\n' +
+                '\n' +
+                '        <\/main>\n' +
+                '\n' +
+                '        <div data-include="/basepage/partials/footer.html"><\/div>\n' +
+                '        <script src="/Fadedwind.js"><\/script>\n' +
+                '        <script src="/include-html.js"><\/script>\n' +
+                '    <\/body>\n' +
+                '\n' +
+                '<\/html>';
+
+            // 创建下载
+            try {
+                var blob = new Blob([htmlTemplate], { type: 'text/html;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = title + '.html';
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+
+                setTimeout(function() {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+
+                // 保存草稿
+                saveArticle({
+                    id: Date.now(),
+                    title: title,
+                    titleEn: titleEn,
+                    category: document.getElementById('category').value,
+                    date: displayDate,
+                    content: content
+                });
+
+                showStatus('文章已生成并下载！', 'success');
+            } catch (error) {
+                console.error('下载失败:', error);
+                showStatus('下载失败: ' + error.message, 'error');
+            }
+        }
+
+        // 预览内容
+        function previewContent() {
+            var title = document.getElementById('title').value.trim();
+            var content = document.getElementById('content').value.trim();
+            var date = document.getElementById('date').value;
+
+            var previewArea = document.getElementById('previewArea');
+            var previewTitle = document.getElementById('previewTitle');
+            var previewContent = document.getElementById('previewContent');
+            var previewDate = document.getElementById('previewDate');
+
+            previewTitle.textContent = title || '（未输入标题）';
+            previewContent.textContent = content || '（未输入内容）';
+            previewDate.textContent = date ? '-' + date + '-' : '';
+
+            previewArea.classList.add('active');
+        }
+
+        // 保存草稿
+        function saveDraft() {
+            var title = document.getElementById('title').value.trim();
+            var titleEn = document.getElementById('titleEn').value.trim();
+            var category = document.getElementById('category').value;
+            var date = document.getElementById('date').value;
+            var content = document.getElementById('content').value.trim();
+
+            if (!title || !titleEn || !content) {
+                showStatus('请填写标题（中英文）和内容', 'error');
+                return;
+            }
+
+            var displayDate = date || new Date().toISOString().split('T')[0];
+
+            saveArticle({
+                id: Date.now(),
+                title: title,
+                titleEn: titleEn,
+                category: category,
+                date: displayDate,
+                content: content
+            });
+
+            showStatus('草稿已保存！', 'success');
+        }
+
+        // 保存文章
+        function saveArticle(article) {
+            var articles = JSON.parse(localStorage.getItem('blogArticles') || '[]');
+            var existingIndex = articles.findIndex(function(a) { return a.title === article.title; });
+
+            if (existingIndex >= 0) {
+                articles[existingIndex] = article;
+            } else {
+                articles.unshift(article);
+            }
+
+            localStorage.setItem('blogArticles', JSON.stringify(articles));
+            loadArticleList();
+        }
+
+        // 加载文章列表
+        function loadArticleList() {
+            var articles = JSON.parse(localStorage.getItem('blogArticles') || '[]');
+            var listContainer = document.getElementById('articleList');
+
+            if (articles.length === 0) {
+                listContainer.innerHTML = '<p style="color: #6c757d; text-align: center;">暂无保存的文章<\/p>';
+                return;
+            }
+
+            var html = '';
+            articles.forEach(function(article) {
+                html += '<div class="article-item">\n' +
+                    '    <div class="article-title">' + escapeHtml(article.title) + '<\/div>\n' +
+                    '    <div class="article-meta">\n' +
+                    '        <span class="category-badge">' + article.category + '<\/span>\n' +
+                    '        <span>日期: ' + article.date + '<\/span>\n' +
+                    '    <\/div>\n' +
+                    '    <div class="article-actions">\n' +
+                    '        <button class="btn-sm btn-edit" onclick="loadArticle(' + article.id + ')">加载<\/button>\n' +
+                    '        <button class="btn-sm btn-preview" onclick="previewArticle(' + article.id + ')">预览<\/button>\n' +
+                    '        <button class="btn-sm btn-primary" onclick="downloadArticle(' + article.id + ')">下载<\/button>\n' +
+                    '        <button class="btn-sm btn-delete" onclick="deleteArticle(' + article.id + ')">删除<\/button>\n' +
+                    '    <\/div>\n' +
+                    '<\/div>';
+            });
+            listContainer.innerHTML = html;
+        }
+
+        // 加载文章到表单
+        function loadArticle(id) {
+            var articles = JSON.parse(localStorage.getItem('blogArticles') || '[]');
+            var article = articles.find(function(a) { return a.id === id; });
+
+            if (article) {
+                document.getElementById('title').value = article.title;
+                document.getElementById('titleEn').value = article.titleEn;
+                document.getElementById('category').value = article.category;
+                document.getElementById('date').value = article.date;
+                document.getElementById('content').value = article.content;
+                updatePath();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // 预览文章
+        function previewArticle(id) {
+            var articles = JSON.parse(localStorage.getItem('blogArticles') || '[]');
+            var article = articles.find(function(a) { return a.id === id; });
+
+            if (article) {
+                var previewArea = document.getElementById('previewArea');
+                var previewTitle = document.getElementById('previewTitle');
+                var previewContent = document.getElementById('previewContent');
+                var previewDate = document.getElementById('previewDate');
+
+                previewTitle.textContent = article.title;
+                previewContent.textContent = article.content;
+                previewDate.textContent = '-' + article.date + '-';
+
+                previewArea.classList.add('active');
+                document.querySelector('.left-column').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 下载文章
+        function downloadArticle(id) {
+            var articles = JSON.parse(localStorage.getItem('blogArticles') || '[]');
+            var article = articles.find(function(a) { return a.id === id; });
+
+            if (article) {
+                document.getElementById('title').value = article.title;
+                document.getElementById('titleEn').value = article.titleEn;
+                document.getElementById('category').value = article.category;
+                document.getElementById('date').value = article.date;
+                document.getElementById('content').value = article.content;
+                updatePath();
+                generateArticle();
+            }
+        }
+
+        // 删除文章
+        function deleteArticle(id) {
+            if (confirm('确定要删除这篇草稿吗？')) {
+                var articles = JSON.parse(localStorage.getItem('blogArticles') || '[]');
+                articles = articles.filter(function(a) { return a.id !== id; });
+                localStorage.setItem('blogArticles', JSON.stringify(articles));
+                loadArticleList();
+                showStatus('草稿已删除', 'success');
+            }
+        }
+
+        // 清空表单
+        function clearForm() {
+            document.getElementById('title').value = '';
+            document.getElementById('titleEn').value = '';
+            document.getElementById('category').value = 'Myblogs';
+            document.getElementById('fileName').value = '';
+            document.getElementById('articlePath').value = '';
+            document.getElementById('date').valueAsDate = new Date();
+            document.getElementById('content').value = '';
+            document.getElementById('previewArea').classList.remove('active');
+            document.getElementById('codeOutput').style.display = 'none';
+        }
+
+        // 生成列表项
+        function generateListItem() {
+            var title = document.getElementById('title').value.trim();
+            var titleEn = document.getElementById('titleEn').value.trim();
+            var path = document.getElementById('articlePath').value.trim();
+
+            if (!title || !titleEn || !path) {
+                showStatus('请填写标题（中英文）和路径', 'error');
+                return;
+            }
+
+            var html = '<li>\n    <a href="' + path + '">\n        <span class="blog-title">' + title + '<\/span>\n        <span class="blog-meta">' + titleEn + '<\/span>\n    <\/a>\n<\/li>';
+
+            document.getElementById('outputCode').textContent = html;
+            document.getElementById('codeOutput').style.display = 'block';
+            copyToClipboard(html);
+            showStatus('列表项已生成并复制到剪贴板！', 'success');
+        }
+
+        // 生成完整列表
+        function generateCompleteList() {
+            var title = document.getElementById('title').value.trim();
+            var titleEn = document.getElementById('titleEn').value.trim();
+            var path = document.getElementById('articlePath').value.trim();
+            var category = document.getElementById('category').value;
+
+            if (!title || !titleEn || !path) {
+                showStatus('请填写标题（中英文）和路径', 'error');
+                return;
+            }
+
+            var template = listTemplates[category];
+            var newEntry = '<li>\n    <a href="' + path + '">\n        <span class="blog-title">' + title + '<\/span>\n        <span class="blog-meta">' + titleEn + '<\/span>\n    <\/a>\n<\/li>';
+
+            var completeList = newEntry + (template.entries || '');
+            document.getElementById('outputCode').textContent = completeList;
+            document.getElementById('codeOutput').style.display = 'block';
+            copyToClipboard(completeList);
+            showStatus('完整列表已生成并复制到剪贴板！', 'success');
+        }
+
+        // 复制到剪贴板
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).catch(function(err) {
+                console.error('复制失败:', err);
+            });
+        }
+
+        // 加载当前条目
+        function loadCurrentEntries() {
+            var listFile = document.getElementById('listFile').value;
+            var template = listTemplates[listFile];
+            document.getElementById('currentEntries').textContent = template.entries || '暂无现有条目';
+        }
+
+        // 显示状态
+        function showStatus(message, type) {
+            var status = document.getElementById('status');
+            status.textContent = message;
+            status.className = 'status-bar status-' + type;
+
+            setTimeout(function() {
+                status.className = 'status-bar';
+            }, 3000);
+        }
+
+        // HTML 转义
+        function escapeHtml(text) {
+            var map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        // 初始化
+        loadArticleList();
+        loadCurrentEntries();
+
+        // 将函数暴露到全局作用域
+        window.updatePath = updatePath;
+        window.generateArticle = generateArticle;
+        window.previewContent = previewContent;
+        window.saveDraft = saveDraft;
+        window.loadArticle = loadArticle;
+        window.previewArticle = previewArticle;
+        window.downloadArticle = downloadArticle;
+        window.deleteArticle = deleteArticle;
+        window.clearForm = clearForm;
+        window.generateListItem = generateListItem;
+        window.generateCompleteList = generateCompleteList;
+        window.loadCurrentEntries = loadCurrentEntries;
+    })();
+    </script>
+</body>
+</html>
