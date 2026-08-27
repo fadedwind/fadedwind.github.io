@@ -107,6 +107,16 @@
         max-width: 100%;
     }
 
+    .series-entry-topline,
+    .article-meta-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .article-series-nav {
+        grid-template-columns: 1fr;
+    }
+
     /* Pagination */
     .pagination a {
         padding: 6px 12px;
@@ -133,6 +143,17 @@
     main {
         margin-left: var(--spacing-sm);
         margin-right: var(--spacing-sm);
+    }
+
+    .series-hero,
+    .article-header,
+    .article-body {
+        padding-left: var(--spacing-md);
+        padding-right: var(--spacing-md);
+    }
+
+    .article-body p {
+        text-align: left;
     }
 }
 
