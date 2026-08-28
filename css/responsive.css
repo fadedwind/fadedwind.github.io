@@ -156,6 +156,10 @@
         grid-template-columns: 1fr;
     }
 
+    .game-title-list {
+        grid-template-columns: 1fr;
+    }
+
     /* Pagination */
     .pagination a {
         padding: 6px 12px;
