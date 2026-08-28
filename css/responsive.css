@@ -13,6 +13,25 @@
         box-shadow: var(--shadow-md);
     }
 
+    .sidebar-profile {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        margin: 0;
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .sidebar-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+    }
+
+    .sidebar-profile-copy {
+        text-align: left;
+    }
+
     .navbar ul {
         flex-direction: row;
         flex-wrap: wrap;
@@ -91,6 +110,18 @@
         font-size: 50px;
     }
 
+    .hero-section {
+        min-height: 55vh;
+    }
+
+    .hero-avatar-wrap {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .hero-avatar {
+        width: 150px;
+    }
+
     /* Card styles */
     .card {
         padding: var(--spacing-md);
@@ -117,6 +148,10 @@
         grid-template-columns: 1fr;
     }
 
+    .music-track-list {
+        grid-template-columns: 1fr;
+    }
+
     /* Pagination */
     .pagination a {
         padding: 6px 12px;
@@ -136,6 +171,16 @@
         font-size: 36px;
     }
 
+    .hero-avatar {
+        width: 124px;
+        border-radius: 22px;
+    }
+
+    .hero-avatar-wrap {
+        padding: 4px;
+        border-radius: 27px;
+    }
+
     h1 {
         font-size: 1.5em;
     }
@@ -153,6 +198,10 @@
     }
 
     .article-body p {
+        text-align: left;
+    }
+
+    .music-essay-section p {
         text-align: left;
     }
 }

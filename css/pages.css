@@ -27,12 +27,12 @@
     margin: 0 auto;
 }
 
-[data-page="blog"] ul {
+[data-page="blog"] .blog-section > ul {
     list-style-type: none;
     padding-left: 0;
 }
 
-[data-page="blog"] ul li {
+[data-page="blog"] .blog-section > ul > li {
     padding: var(--spacing-lg);
     margin-bottom: var(--spacing-sm);
     background-color: var(--bg-secondary);
@@ -43,7 +43,7 @@
     overflow: hidden;
 }
 
-[data-page="blog"] ul li::before {
+[data-page="blog"] .blog-section > ul > li::before {
     content: '';
     position: absolute;
     top: 0;
@@ -54,18 +54,18 @@
     transition: left var(--transition-normal);
 }
 
-[data-page="blog"] ul li:hover {
+[data-page="blog"] .blog-section > ul > li:hover {
     background-color: var(--bg-card);
     transform: translateX(8px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
     border-color: var(--accent-hover);
 }
 
-[data-page="blog"] ul li:hover::before {
+[data-page="blog"] .blog-section > ul > li:hover::before {
     left: 100%;
 }
 
-[data-page="blog"] ul li a {
+[data-page="blog"] .blog-section > ul > li > a {
     font-size: 1.1em;
     font-weight: 500;
     display: block;
@@ -381,6 +381,17 @@
     border: 1px solid var(--border-color);
 }
 
+[data-page="about"] .about-avatar {
+    display: block;
+    width: clamp(120px, 18vw, 164px);
+    aspect-ratio: 1;
+    margin: 0 auto var(--spacing-lg);
+    object-fit: cover;
+    border-radius: 30px;
+    border: 3px solid rgba(178, 137, 255, 0.72);
+    box-shadow: 0 0 28px rgba(124, 58, 237, 0.45), 0 0 52px rgba(8, 145, 178, 0.2);
+}
+
 [data-page="about"] .about-intro p {
     font-size: 1.2em;
     margin-bottom: var(--spacing-lg);
@@ -529,6 +540,158 @@
     object-fit: cover;
     margin-bottom: var(--spacing-md);
     border-radius: var(--radius-sm);
+}
+
+/* Favorite Music Essay */
+.music-essay {
+    width: min(100%, 880px);
+    margin: 0 auto;
+}
+
+.music-essay-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: var(--spacing-xl);
+    padding: clamp(28px, 6vw, 58px);
+    background: linear-gradient(145deg, rgba(12, 17, 38, 0.96), rgba(30, 24, 68, 0.94));
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.music-essay-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(8, 145, 178, 0.2), transparent 30%),
+        radial-gradient(circle at 88% 74%, rgba(124, 58, 237, 0.28), transparent 34%);
+}
+
+.music-essay-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.music-essay-kicker {
+    color: #bba7ff;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.music-essay-hero h1 {
+    margin: var(--spacing-md) 0 var(--spacing-lg);
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    line-height: 1.15;
+}
+
+.music-essay-lead {
+    max-width: 700px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1.12rem;
+    line-height: 1.9;
+}
+
+.music-essay-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: var(--spacing-xl);
+}
+
+.music-essay-meta span,
+.music-essay-meta time {
+    padding: 5px 10px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.music-essay-section {
+    margin-bottom: var(--spacing-xl);
+    padding: clamp(22px, 4vw, 38px);
+    background: rgba(22, 33, 62, 0.92);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.music-essay-section h2 {
+    margin-top: 0;
+    color: #d8ccff;
+    text-align: left;
+}
+
+.music-essay-section p {
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1.06rem;
+    line-height: 2;
+    text-align: justify;
+}
+
+.music-essay-section cite {
+    color: #c9b8ff;
+    font-style: normal;
+}
+
+.music-track-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+.music-track {
+    padding: var(--spacing-lg);
+    background: linear-gradient(145deg, rgba(15, 52, 96, 0.58), rgba(26, 26, 46, 0.72));
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: var(--radius-md);
+}
+
+.music-track h3 {
+    margin-top: 0;
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 1.18rem;
+}
+
+.music-track p {
+    margin-bottom: 0;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    text-align: left;
+}
+
+.music-essay-ending {
+    border-color: rgba(233, 69, 96, 0.3);
+    background: linear-gradient(145deg, rgba(22, 33, 62, 0.94), rgba(43, 25, 57, 0.92));
+}
+
+.music-official-link {
+    display: inline-flex;
+    margin-top: var(--spacing-md);
+    padding: 9px 15px;
+    color: var(--text-primary);
+    text-decoration: none;
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    border-radius: 999px;
+    background: rgba(124, 58, 237, 0.12);
+}
+
+.music-official-link::after {
+    display: none;
+}
+
+.music-official-link:hover {
+    color: white;
+    border-color: #a78bfa;
+    background: rgba(124, 58, 237, 0.3);
 }
 
 /* Study Pages */
