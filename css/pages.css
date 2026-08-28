@@ -95,6 +95,15 @@
     background: linear-gradient(135deg, rgba(15, 52, 96, 0.95), rgba(22, 33, 62, 0.96));
 }
 
+[data-page="blog"] .portfolio-section {
+    margin-bottom: var(--spacing-2xl, 48px);
+}
+
+[data-page="blog"] .portfolio-featured-item {
+    border-left-color: #a78bfa;
+    background: linear-gradient(135deg, rgba(42, 28, 84, 0.96), rgba(15, 52, 96, 0.94));
+}
+
 [data-page="blog"] .series-featured-link,
 .series-entry-link {
     display: block;
@@ -692,6 +701,38 @@
     color: white;
     border-color: #a78bfa;
     background: rgba(124, 58, 237, 0.3);
+}
+
+/* Anime Essay */
+.anime-essay-hero {
+    background: linear-gradient(145deg, rgba(17, 28, 48, 0.96), rgba(36, 30, 65, 0.94));
+    border-color: rgba(96, 165, 250, 0.3);
+}
+
+.anime-essay-hero::before {
+    background:
+        radial-gradient(circle at 16% 20%, rgba(56, 189, 248, 0.2), transparent 31%),
+        radial-gradient(circle at 84% 78%, rgba(244, 114, 182, 0.18), transparent 34%);
+}
+
+.anime-title-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+}
+
+.anime-title-card {
+    border-color: rgba(96, 165, 250, 0.22);
+}
+
+.anime-title-card h3 {
+    color: #bae6fd;
+}
+
+.anime-essay-ending {
+    border-color: rgba(96, 165, 250, 0.28);
+    background: linear-gradient(145deg, rgba(22, 33, 62, 0.94), rgba(35, 31, 58, 0.92));
 }
 
 /* Study Pages */

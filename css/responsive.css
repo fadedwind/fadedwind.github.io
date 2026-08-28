@@ -152,6 +152,10 @@
         grid-template-columns: 1fr;
     }
 
+    .anime-title-list {
+        grid-template-columns: 1fr;
+    }
+
     /* Pagination */
     .pagination a {
         padding: 6px 12px;
@@ -203,6 +207,12 @@
 
     .music-essay-section p {
         text-align: left;
+    }
+
+    .home-featured-work {
+        width: min(94vw, 460px);
+        margin-top: var(--spacing-lg);
+        padding: 12px 16px;
     }
 }
 
