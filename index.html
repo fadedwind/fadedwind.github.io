@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html data-page="home">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
         <title>Fadedwind</title>
         <link rel="stylesheet" href="/mystyle.css">
@@ -23,11 +25,26 @@
                     <a href="/basepage/Aboutme.html" class="hero-btn primary">About Me</a>
                     <a href="/basepage/Myblogs.html" class="hero-btn secondary">My Blogs</a>
                 </div>
-                <a class="home-featured-work" href="/files/郭雨琛_AI玩法技术策划_作品集.pdf" target="_blank" rel="noopener">
-                    <span>Featured Portfolio · 2026.08</span>
-                    <strong>AI 玩法技术策划作品集</strong>
-                    <small>系统策划 · 原型验证 · AI Agent 工作流</small>
-                </a>
+                <section class="home-core-links" aria-labelledby="home-core-links-title">
+                    <h2 id="home-core-links-title">核心入口</h2>
+                    <div class="home-core-links-grid">
+                        <a class="home-featured-work portfolio" href="/files/郭雨琛_AI玩法技术策划_作品集.pdf" target="_blank" rel="noopener">
+                            <span>Portfolio · 2026.08</span>
+                            <strong>AI 玩法技术策划作品集</strong>
+                            <small>系统策划 · 原型验证 · AI Agent 工作流</small>
+                        </a>
+                        <a class="home-featured-work manifesto" href="/src/Myblogs/GameDesign/WhyMakeGames/index.html">
+                            <span>Essay Series · 2 篇</span>
+                            <strong>为什么要做独立游戏？</strong>
+                            <small>关于创作、表达与自我实现的持续回答</small>
+                        </a>
+                        <a class="home-featured-work journey" href="/src/Myhobbies/GameExperiences/Games.html">
+                            <span>Game Experiences</span>
+                            <strong>游戏经历：从玩家到创作者</strong>
+                            <small>从 Flash 小游戏到独立游戏创作的个人路径</small>
+                        </a>
+                    </div>
+                </section>
             </div>
             <div class="particle-bg" id="particles"></div>
         </main>
