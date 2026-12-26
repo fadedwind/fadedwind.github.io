@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html data-page="hobbies">
+<html lang="zh-CN" data-page="hobbies">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
-        <title>Fadedwind's Hobbies</title>
+        <title>我的爱好 | Fadedwind</title>
         <link rel="stylesheet" href="/mystyle.css">
     </head>
 
@@ -11,10 +13,12 @@
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <h1 class="gradient-text">My Hobbies</h1>
+            <header class="page-banner">
+                <span><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>My hobbies</span>
+                <h1>我的爱好</h1>
+            </header>
 
-            <div class="hobby-section">
-                <h2>Hobbies Contents</h2>
+            <div class="directory">
                 <ul>
                     <li>
                         <a href="/src/Myhobbies/Anime/Anime.html">
@@ -37,17 +41,17 @@
                     <li>
                         <a href="https://www.pixiv.net/users/77899161" target="_blank">
                             <span class="blog-title">绘画</span>
-                            <span class="blog-meta">Draw</span>
+                            <span class="blog-meta">Drawing · Pixiv</span>
                         </a>
                     </li>
                     <li>
-                        <a href="/basepage/Myhobbies/Books.html">
+                        <div class="upcoming">
                             <span class="blog-title">书籍</span>
-                            <span class="blog-meta">Books</span>
-                        </a>
+                            <span class="blog-meta">待整理</span>
+                        </div>
                     </li>
                     <li>
-                        <a href="/basepage/Myhobbies/Astrology.html">
+                        <a href="/src/Myhobbies/Astrology/Astrology.html">
                             <span class="blog-title">命理学</span>
                             <span class="blog-meta">Astrology</span>
                         </a>

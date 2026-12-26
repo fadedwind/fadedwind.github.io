@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html data-page="study">
+<html lang="zh-CN" data-page="study">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
-        <title>Fadedwind's Study</title>
+        <title>我的学习 | Fadedwind</title>
         <link rel="stylesheet" href="/mystyle.css">
     </head>
 
@@ -13,10 +13,12 @@
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <h1 class="gradient-text">My Study</h1>
+            <header class="page-banner">
+                <span><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>My study</span>
+                <h1>我的学习</h1>
+            </header>
 
-            <div class="study-section">
-                <h2>Study Contents</h2>
+            <div class="directory">
                 <ul>
                     <li>
                         <a href="https://github.com/fadedwind" target="_blank">
@@ -49,10 +51,10 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/basepage/Mystudy/Math.html">
+                        <div class="upcoming">
                             <span class="blog-title">数学</span>
-                            <span class="blog-meta">Mathematics</span>
-                        </a>
+                            <span class="blog-meta">待整理</span>
+                        </div>
                     </li>
                 </ul>
             </div>

@@ -1,0 +1,414 @@
+/* Shared editorial measures for the essay, series and archive templates. */
+.series-shell,
+.article-shell,
+.music-essay {
+    --reading-gutter: clamp(22px, 5vw, 72px);
+    max-width: 920px;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+}
+
+.series-breadcrumb,
+.article-breadcrumb {
+    margin-bottom: 24px;
+    color: var(--text-secondary);
+    font-size: .875rem;
+    line-height: 1.9;
+    word-spacing: .25em;
+}
+
+.series-breadcrumb a,
+.article-breadcrumb a,
+.series-entries > a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.series-breadcrumb a:hover,
+.article-breadcrumb a:hover,
+.series-entries > a:hover {
+    text-decoration: underline;
+    text-underline-offset: .32em;
+}
+
+/* The background art is most visible at the far edge of the title. */
+.series-hero,
+.article-header,
+.music-essay-hero {
+    padding: clamp(30px, 5vw, 56px) var(--reading-gutter);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(95deg, #101328f5, #181731ce 60%, #18173146),
+        linear-gradient(0deg, #0b0e21eb, #1013281a 85%),
+        var(--scene, none) center / cover,
+        var(--bg-card);
+}
+
+.series-hero .series-kicker,
+.article-eyebrow,
+.music-essay-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.series-hero .series-kicker::before,
+.article-eyebrow::before,
+.music-essay-kicker::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+}
+
+.series-shell h1,
+.article-header h1,
+.music-essay-hero h1,
+[data-page="blog-post"] main > h1 {
+    font: 600 clamp(1.85rem, 3.45vw, 2.75rem) / 1.4 var(--font-serif);
+    color: var(--text-primary);
+    text-align: left;
+    text-wrap: balance;
+}
+
+.series-subtitle {
+    margin-top: 8px;
+    font: 500 clamp(1.1rem, 2vw, 1.35rem) / 1.5 var(--font-serif);
+    color: var(--gold);
+}
+
+.journey-title { display: inline-block; }
+
+.series-description,
+.article-deck,
+.music-essay-lead {
+    max-width: 40rem;
+    margin-top: 18px;
+    font-size: clamp(1rem, 1.35vw, 1.075rem);
+    line-height: 1.95;
+    color: #e0dfee;
+}
+
+.series-meta,
+.article-meta-row,
+.music-essay-meta,
+.series-entry-topline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 24px;
+    color: var(--text-secondary);
+    font-size: .84rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-essay-meta time {
+    color: var(--gold);
+}
+
+.series-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.series-action,
+.music-official-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #b9a8ff12;
+    color: var(--text-primary);
+    font: 500 .93rem / 1.5 var(--font-body);
+    text-decoration: none;
+}
+
+.series-action:hover,
+.music-official-link:hover {
+    border-color: var(--accent);
+    background: #b9a8ff22;
+}
+
+/* The same entry list is used for the philosophy index and the game series. */
+.series-entries {
+    margin-top: 42px;
+}
+
+.series-entries > h2,
+.article-chapter h2,
+.music-essay-section h2 {
+    color: var(--text-primary);
+    margin-bottom: 18px;
+    font: 600 clamp(1.28rem, 2vw, 1.6rem) / 1.55 var(--font-serif);
+    text-wrap: balance;
+}
+
+.series-entry-list {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-color);
+}
+
+.series-entry {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.series-entry-link {
+    display: block;
+    padding: 24px 0;
+    text-decoration: none;
+}
+
+.series-entry-topline {
+    margin: 0 0 10px;
+    justify-content: space-between;
+}
+
+.is-latest .series-entry-topline {
+    color: var(--gold);
+}
+
+.series-entry h3,
+.series-entry-title {
+    font: 600 clamp(1.2rem, 1.9vw, 1.45rem) / 1.5 var(--font-serif);
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.series-entry-link:is(:hover, :focus-visible) :is(h3, .series-entry-title) {
+    color: var(--accent);
+}
+
+.series-entry p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* Keep each chapter on a continuous reading surface. */
+.article-body,
+.article-series-nav,
+.music-essay-section {
+    max-width: 776px;
+    margin-inline: auto;
+    margin-top: clamp(34px, 4vw, 52px);
+}
+
+.article-body p,
+.music-essay-section > p,
+[data-page="blog-post"] main > p {
+    font: 400 clamp(1rem, 1.35vw, 1.125rem) / 2 var(--font-body);
+    color: #dadbea;
+    line-break: strict;
+    overflow-wrap: anywhere;
+}
+
+.article-body p + p,
+.music-essay-section > p + p {
+    margin-top: 1.12em;
+}
+
+.article-body .article-lead {
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 1.55vw, 1.25rem);
+}
+
+.article-date-divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--gold);
+    margin-block: 36px;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.article-date-divider::before,
+.article-date-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.article-toc {
+    margin-block: 38px;
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+}
+
+.article-toc h2 {
+    font: 600 1.15rem / 1.5 var(--font-serif);
+    margin-bottom: 12px;
+    color: var(--gold);
+}
+
+.article-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.article-toc a {
+    display: block;
+    color: var(--text-primary);
+    padding: 8px 0 8px 2em;
+    text-indent: -2em;
+    font-size: .96rem;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+}
+
+.article-toc a:hover,
+.article-chapter h2:target {
+    color: var(--accent);
+}
+
+.article-toc,
+.article-chapter h2 {
+    scroll-margin-top: 100px;
+}
+
+.article-chapter + .article-chapter,
+.music-essay-section + .music-essay-section {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding-top: clamp(26px, 3vw, 40px);
+    border-top: 1px solid var(--border-color);
+}
+
+.article-series-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 16px;
+}
+
+.article-series-nav a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.article-series-nav span {
+    color: var(--text-secondary);
+    font-size: .83rem;
+}
+
+.article-series-nav a:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Inset notes in the games, animation and music essays. */
+.music-essay-section cite {
+    color: var(--accent);
+    font-style: normal;
+}
+
+.music-track-list,
+.anime-title-list,
+.game-title-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    margin-block: 24px;
+    gap: 16px;
+}
+
+.music-track {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    padding: 20px 22px;
+}
+
+.music-track h3 {
+    margin-bottom: 8px;
+    color: var(--accent);
+    font: 600 1.12rem / 1.5 var(--font-serif);
+}
+
+.music-track p {
+    font-size: .96rem;
+    line-height: 1.85;
+    color: var(--text-secondary);
+}
+
+.music-essay-ending h2 {
+    color: var(--gold);
+}
+
+.music-official-link {
+    margin-top: 24px;
+}
+
+/* Older entries put paragraphs, images and players directly inside main. */
+[data-page="blog-post"] main > :is(h1, p, hr, audio, .blog-image) {
+    max-width: min(100%, 776px);
+    margin-inline: auto;
+}
+
+[data-page="blog-post"] main > h1 {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+[data-page="blog-post"] main > p {
+    margin-bottom: 1.1em;
+}
+
+[data-page="blog-post"] main > br {
+    display: none;
+}
+
+[data-page="blog-post"] main > hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin-block: 32px;
+}
+
+[data-page="blog-post"] main > :is(audio, .blog-image) {
+    display: block;
+    width: 100%;
+    margin-block: 24px;
+    border-radius: var(--radius-lg);
+}
+
+@media (max-width: 520px) {
+    .series-hero,
+    .article-header,
+    .music-essay-hero {
+        background:
+            linear-gradient(20deg, #101328fa, #10132899),
+            var(--scene, none) center / cover,
+            var(--bg-card);
+    }
+
+    .article-meta-row,
+    .music-essay-meta {
+        gap: 6px 12px;
+    }
+}

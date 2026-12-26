@@ -1,49 +1,67 @@
-<nav class="navbar">
-    <a class="sidebar-profile" href="/basepage/Aboutme.html" aria-label="查看关于 Fadedwind">
-        <img src="/images/fadedwind-avatar.jpg" alt="" class="sidebar-avatar">
-        <span class="sidebar-profile-copy">
-            <strong>Fadedwind</strong>
-            <small>Psychofloral Silence</small>
-        </span>
+<nav class="navbar" aria-label="主导航">
+    <a class="sidebar-profile" href="/basepage/Aboutme.html">
+        <img class="sidebar-avatar" src="/images/fadedwind-avatar.jpg" width="80" height="80" alt="">
+        <strong>Fadedwind</strong>
+        <small>Psychofloral Silence</small>
     </a>
-    <ul>
-        <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
-        <li><a href="/basepage/Aboutme.html" data-i18n="nav.aboutme">About me</a></li>
-        <li><a href="/basepage/Myblogs.html" data-i18n="nav.myblogs">My blogs</a></li>
-
+    <ul class="nav-list" id="nav-list">
         <li>
-            <div class="dropdown">
-                <a href="/basepage/Mystudy.html" data-i18n="nav.mystudy">My study</a>
-                <div class="content">
-                    <a href="https://github.com/fadedwind" target="_blank" data-i18n="nav.projects">Projects</a>
-                    <a href="/src/Myblogs/Gamedesign.html" data-i18n="nav.gamedesign">Game Design</a>
-                    <a href="/basepage/Mystudy/Psychology.html" data-i18n="nav.psychology">Psychology</a>
-                    <a href="/basepage/Mystudy/Philosophy.html" data-i18n="nav.philosophy">Philosophy</a>
-                    <a href="/src/Myblogs/Gamedev.html" data-i18n="nav.technology">Technology &amp; Development</a>
-                    <a href="/basepage/Mystudy/Math.html" data-i18n="nav.math">Math</a>
-                </div>
+            <div class="nav-row">
+                <a href="/index.html"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#home"></use></svg><span data-i18n="nav.home">首页</span></a>
             </div>
         </li>
-
         <li>
-            <div class="dropdown">
-                <a href="/basepage/Myhobbies.html" data-i18n="nav.myhobbies">My hobbies</a>
-                <div class="content">
-                    <a href="/src/Myhobbies/Anime/Anime.html" data-i18n="nav.anime">Animation</a>
-                    <a href="/src/Myhobbies/GameExperiences/Games.html" data-i18n="nav.games">Game Experiences</a>
-                    <a href="/src/Myhobbies/FavoriteMusic!/animemusic.html" data-i18n="nav.favoritemusic">FavoriteMusic!</a>
-                    <a href="/basepage/Myhobbies/Draw.html" data-i18n="nav.draw">Draw</a>
-                    <a href="/basepage/Myhobbies/Books.html" data-i18n="nav.books">Books</a>
-                    <a href="/basepage/Myhobbies/Astrology.html" data-i18n="nav.astrology">Astrology</a>
-                    <a href="/basepage/Myhobbies/Writing.html" data-i18n="nav.writing">Writing</a>
-                </div>
+            <div class="nav-row">
+                <a href="/basepage/Aboutme.html"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#user"></use></svg><span data-i18n="nav.aboutme">关于我</span></a>
             </div>
         </li>
-
-        <li><a href="/basepage/Others.html" data-i18n="nav.others">Others</a></li>
-
-        <li class="lang-toggle-wrap">
-            <button type="button" id="lang-toggle" class="lang-toggle-btn" title="Switch language">中文</button>
+        <li>
+            <div class="nav-row">
+                <a href="/basepage/Myblogs.html"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#book"></use></svg><span data-i18n="nav.myblogs">我的博客</span></a>
+                <button type="button" aria-expanded="false" aria-controls="myblogs-menu" aria-label="展开或收起我的博客"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#chevron"></use></svg></button>
+            </div>
+            <div class="subnav" id="myblogs-menu" hidden>
+                <a href="/src/Myblogs/DailyLife.html" data-i18n="nav.dailylife">休闲日常</a>
+                <a href="/src/Myblogs/Gamedesign.html" data-i18n="nav.gamedesign">游戏设计</a>
+                <a href="/basepage/Mystudy/Philosophy.html" data-i18n="nav.essays">哲学随笔</a>
+            </div>
+        </li>
+        <li>
+            <div class="nav-row">
+                <a href="/basepage/Mystudy.html"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#study"></use></svg><span data-i18n="nav.mystudy">我的学习</span></a>
+                <button type="button" aria-expanded="false" aria-controls="mystudy-menu" aria-label="展开或收起我的学习"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#chevron"></use></svg></button>
+            </div>
+            <div class="subnav" id="mystudy-menu" hidden>
+                <a href="https://github.com/fadedwind" target="_blank" rel="noopener" data-i18n="nav.projects">项目</a>
+                <a href="/src/Myblogs/Gamedesign.html" data-i18n="nav.gamedesign">游戏设计</a>
+                <a href="/basepage/Mystudy/Psychology.html" data-i18n="nav.psychology">心理学</a>
+                <a href="/basepage/Mystudy/Philosophy.html" data-i18n="nav.philosophy">哲学</a>
+                <a href="/src/Myblogs/Gamedev.html" data-i18n="nav.technology">技术与开发</a>
+            </div>
+        </li>
+        <li>
+            <div class="nav-row">
+                <a href="/basepage/Myhobbies.html"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#heart"></use></svg><span data-i18n="nav.myhobbies">我的爱好</span></a>
+                <button type="button" aria-expanded="false" aria-controls="myhobbies-menu" aria-label="展开或收起我的爱好"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#chevron"></use></svg></button>
+            </div>
+            <div class="subnav" id="myhobbies-menu" hidden>
+                <a href="/src/Myhobbies/Anime/Anime.html" data-i18n="nav.anime">动画</a>
+                <a href="/src/Myhobbies/GameExperiences/Games.html" data-i18n="nav.games">游戏经历</a>
+                <a href="/src/Myhobbies/FavoriteMusic!/animemusic.html" data-i18n="nav.favoritemusic">喜欢的音乐</a>
+                <a href="https://www.pixiv.net/users/77899161" target="_blank" rel="noopener" data-i18n="nav.draw">绘画</a>
+                <a href="/src/Myhobbies/Astrology/Astrology.html" data-i18n="nav.astrology">命理学</a>
+                <a href="/src/Myhobbies/Writing/Writing.html" data-i18n="nav.writing">写作</a>
+            </div>
+        </li>
+        <li>
+            <div class="nav-row">
+                <a href="/basepage/Others.html"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#grid"></use></svg><span data-i18n="nav.others">其他</span></a>
+            </div>
         </li>
     </ul>
+    <div class="nav-tools">
+        <button type="button" id="lang-toggle" title="切换导航语言"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#globe"></use></svg><span>English</span></button>
+        <a href="https://github.com/fadedwind" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#github"></use></svg></a>
+        <a href="mailto:elwind297@outlook.com" aria-label="邮件联系"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#mail"></use></svg></a>
+    </div>
 </nav>

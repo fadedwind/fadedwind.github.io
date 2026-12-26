@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html data-page="home">
+<html lang="zh-CN" data-page="home">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="郭雨琛（Fadedwind）的个人网站，收录游戏设计作品集、独立创作随笔与个人兴趣。">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
-        <title>Fadedwind</title>
+        <title>Fadedwind · 郭雨琛</title>
         <link rel="stylesheet" href="/mystyle.css">
     </head>
 
@@ -13,45 +14,49 @@
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <div class="hero-section">
-                <div class="hero-avatar-wrap">
-                    <img src="/images/fadedwind-avatar.jpg" alt="Fadedwind 的虚拟头像" class="hero-avatar" fetchpriority="high">
+            <section class="hero-section" aria-labelledby="site-name">
+                <div class="hero-art" aria-hidden="true">
+                    <div class="orbit"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg></div>
+                    <img src="/images/fadedwind-avatar.jpg" alt="" fetchpriority="high">
+                    <div class="stardust"></div>
                 </div>
-                <div class="typing-container">
-                    <h1 class="typing-text"><span class="cursor"></span></h1>
+                <div class="hero-copy">
+                    <p class="greeting"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg><span>你好，我是郭雨琛</span></p>
+                    <h1 id="site-name">Fadedwind</h1>
                     <p class="typing-subtitle">游戏设计 · 玩法原型 · 独立创作</p>
-                </div>
-                <div class="hero-buttons">
-                    <a href="/basepage/Aboutme.html" class="hero-btn primary">About Me</a>
-                    <a href="/basepage/Myblogs.html" class="hero-btn secondary">My Blogs</a>
-                </div>
-                <section class="home-core-links" aria-labelledby="home-core-links-title">
-                    <h2 id="home-core-links-title">核心入口</h2>
-                    <div class="home-core-links-grid">
-                        <a class="home-featured-work portfolio" href="/files/郭雨琛_AI玩法技术策划_作品集.pdf" target="_blank" rel="noopener">
-                            <span>Portfolio · 2026.08</span>
-                            <strong>AI 玩法技术策划作品集</strong>
-                            <small>系统策划 · 原型验证 · AI Agent 工作流</small>
-                        </a>
-                        <a class="home-featured-work manifesto" href="/src/Myblogs/GameDesign/WhyMakeGames/index.html">
-                            <span>Essay Series · 2 篇</span>
-                            <strong>为什么要做独立游戏？</strong>
-                            <small>关于创作、表达与自我实现的持续回答</small>
-                        </a>
-                        <a class="home-featured-work journey" href="/src/Myhobbies/GameExperiences/Games.html">
-                            <span>Game Experiences</span>
-                            <strong>游戏经历：从玩家到创作者</strong>
-                            <small>从 Flash 小游戏到独立游戏创作的个人路径</small>
-                        </a>
+                    <div class="hero-buttons">
+                        <a href="/basepage/Aboutme.html" class="hero-btn primary">关于我 <svg class="icon" aria-hidden="true"><use href="/images/ui.svg#arrow"></use></svg></a>
+                        <a href="/basepage/Myblogs.html" class="hero-btn"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#book"></use></svg> 我的博客</a>
                     </div>
-                </section>
-            </div>
-            <div class="particle-bg" id="particles"></div>
+                </div>
+            </section>
+            <section aria-labelledby="featured-heading">
+                <h2 class="section-title" id="featured-heading"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>精选内容</h2>
+                <div class="home-core-links-grid">
+                    <a class="home-featured-work" href="/files/郭雨琛_AI玩法技术策划_作品集.pdf" target="_blank" rel="noopener">
+                        <img src="/images/cover-08.webp" alt="">
+                        <span class="feature-meta"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#layers"></use></svg>作品集 · PDF <svg class="icon" aria-hidden="true"><use href="/images/ui.svg#out"></use></svg></span>
+                        <strong>AI 玩法技术策划作品集</strong>
+                        <small>系统设计、原型验证与 AI 工作流</small>
+                    </a>
+                    <a class="home-featured-work" href="/src/Myblogs/GameDesign/WhyMakeGames/index.html">
+                        <img src="/images/cover-06.webp" alt="">
+                        <span class="feature-meta"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#pen"></use></svg>系列文章 <svg class="icon" aria-hidden="true"><use href="/images/ui.svg#arrow"></use></svg></span>
+                        <strong>为什么要做独立游戏？</strong>
+                        <small>一个理想主义者的自白</small>
+                    </a>
+                    <a class="home-featured-work" href="/src/Myhobbies/GameExperiences/Games.html">
+                        <img src="/images/cover-02.webp" alt="">
+                        <span class="feature-meta"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#game"></use></svg>个人随笔 <svg class="icon" aria-hidden="true"><use href="/images/ui.svg#arrow"></use></svg></span>
+                        <strong>游戏经历：从玩家到创作者</strong>
+                        <small>从 Flash 小游戏到独立游戏创作</small>
+                    </a>
+                </div>
+            </section>
         </main>
 
         <div data-include="/basepage/partials/footer.html"></div>
         <script src="/Fadedwind.js"></script>
         <script src="/include-html.js"></script>
     </body>
-
 </html>

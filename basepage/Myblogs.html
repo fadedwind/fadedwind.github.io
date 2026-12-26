@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html data-page="blog">
+<html lang="zh-CN" data-page="blog">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
-        <title>Fadedwind's Blog</title>
+        <title>我的博客 | Fadedwind</title>
         <link rel="stylesheet" href="/mystyle.css">
     </head>
 
@@ -13,10 +13,12 @@
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <h1 class="gradient-text">我的博客</h1>
+            <header class="page-banner">
+                <span><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>My blogs</span>
+                <h1>我的博客</h1>
+            </header>
 
-            <div class="blog-section">
-                <h2>选择分类</h2>
+            <div class="directory">
                 <ul>
                     <li>
                         <a href="/src/Myblogs/DailyLife.html">
@@ -38,6 +40,30 @@
                     </li>
                 </ul>
             </div>
+
+            <section class="blog-section highlights">
+                <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>精选文章</h2>
+                <ul>
+                    <li>
+                        <a href="/basepage/Mystudy/Philosophy/SubjectivityAndFreedom.html">
+                            <span class="blog-title">我的哲学思考与理想</span>
+                            <span class="blog-meta">哲学随笔</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/src/Myblogs/GameDesign/WhyMakeGames/2026-08-27.html">
+                            <span class="blog-title">把人的形成写成一个可以运行的系统</span>
+                            <span class="blog-meta">为什么要做独立游戏？ · 第二篇</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/src/Myblogs/GameDesign/商业化模式.html">
+                            <span class="blog-title">游戏的商业化模式</span>
+                            <span class="blog-meta">游戏设计</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
         </main>
 
         <div data-include="/basepage/partials/footer.html"></div>

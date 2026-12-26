@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html data-page="blog">
+<html lang="zh-CN" data-page="blog">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
         <title>Fadedwind's Game Design Blog</title>
         <link rel="stylesheet" href="/mystyle.css">
-        <style>
-            .blog-date {
-                font-size: 0.85em;
-                color: #999;
-                margin-left: auto;
-            }
-        </style>
     </head>
 
-    <body data-background="/scenery/blogbackground.jpg">
+    <body data-background="/scenery/bg08.jpg">
         <div data-include="/basepage/partials/header.html"></div>
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <h1 class="gradient-text">Game Design</h1>
+            <header class="page-banner">
+                <span><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>Game Design</span>
+                <h1>游戏设计</h1>
+            </header>
 
             <div class="blog-section portfolio-section">
-                <h2>Portfolio</h2>
+                <h2>作品集</h2>
                 <ul>
                     <li class="portfolio-featured-item">
                         <a href="/files/郭雨琛_AI玩法技术策划_作品集.pdf" target="_blank" rel="noopener" class="series-featured-link">
@@ -36,7 +34,7 @@
             </div>
 
             <div class="blog-section series-section">
-                <h2>Series</h2>
+                <h2>系列文章</h2>
                 <ul>
                     <li class="series-featured-item">
                         <a href="/src/Myblogs/GameDesign/WhyMakeGames/index.html" class="series-featured-link">
@@ -51,8 +49,8 @@
             </div>
 
             <div class="blog-section">
-                <h2>Articles</h2>
-                <ul style="font-size: 0.9em;">
+                <h2>文章</h2>
+                <ul>
                     <li>
                         <a href="/src/Myblogs/GameDesign/产业的资本逻辑.html">
                             <span class="blog-title">产业的资本逻辑</span>

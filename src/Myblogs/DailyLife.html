@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html data-page="blog">
+<html lang="zh-CN" data-page="blog">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/jpg" href="/images/miku!.jpg">
         <title>Fadedwind's Daily Life Blog</title>
         <link rel="stylesheet" href="/mystyle.css">
-        <style>
-            .blog-date {
-                font-size: 0.85em;
-                color: #999;
-                margin-left: auto;
-            }
-        </style>
     </head>
 
-    <body data-background="/scenery/blogbackground.jpg">
+    <body data-background="/scenery/bg01.jpg">
         <div data-include="/basepage/partials/header.html"></div>
         <div data-include="/basepage/partials/navbar.html"></div>
 
         <main>
-            <h1 class="gradient-text">休闲日常</h1>
+            <header class="page-banner">
+                <span><svg class="icon" aria-hidden="true"><use href="/images/ui.svg#star"></use></svg>Daily Life</span>
+                <h1>休闲日常</h1>
+            </header>
 
             <div class="music-player">
                 <audio controls>
@@ -27,8 +25,8 @@
             </div>
 
             <div class="blog-section">
-                <h2>Articles</h2>
-                <ul style="font-size: 0.9em;">
+                <h2>文章</h2>
+                <ul>
                     <li>
                         <a href="/src/Myblogs/DailyLife/blog2025.html">
                             <span class="blog-title">2025/04</span>
